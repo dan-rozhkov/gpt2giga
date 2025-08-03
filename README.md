@@ -43,13 +43,14 @@ sequenceDiagram
 Для запуска с помощью Docker:
 
 1. В файле `docker-compose.yml` укажите ключ авторизации GigaChat API:
-   
+
    ```yaml
    environment:
-      - GIGACHAT_CREDENTIALS: <your_api_key>
+     - GIGACHAT_CREDENTIALS: <your_api_key>
    ```
-2. Запустите контейнер с помощью Docker Compose: 
-   
+
+2. Запустите контейнер с помощью Docker Compose:
+
    ```sh
    # В зависимости от версии Docker используйте одну из команд
    docker-compose up -d
@@ -63,13 +64,13 @@ sequenceDiagram
 Для локального запуска:
 
 1. Установите пакет gpt2giga с помощью менеджера пакетов pip:
-   
+
    ```sh
    pip install gpt2giga
    ```
-   
+
    Вы также можете использовать исходники:
-   
+
    ```sh
    pip install git+https://github.com/ai-forever/gpt2giga.git
    ```
@@ -88,7 +89,6 @@ sequenceDiagram
 
    > [!NOTE]
    > Кроме переменных gpt2giga в `.env` можно указать переменные окружения, которые поддерживает [python-библиотека GigaChat](https://github.com/ai-forever/gigachat#настройка-переменных-окружения).
-
 
 4. В терминале выполните команду `gpt2giga`.
 
@@ -179,12 +179,12 @@ gpt2giga \
 
 Таблица содержит приложения, проверенные на совместную работу с gpt2giga.
 
-| Приложение                              | Описание                                                                                                                                           |
-| --------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------- |
-| [Aider](https://aider.chat/)            | AI-ассистент для написания приложений.<br /> Подробнее о запуске и настройке Aider для работы с gpt2giga — в [README](/integrations/aider)         |
-| [n8n](https://n8n.io/)                  | Платформа для создания nocode-агентов                                                                                                              |
-| [Cline](https://github.com/cline/cline) | AI-ассистент разработчика                                                                                                                          |
-| [OpenHands](https://github.com/All-Hands-AI/OpenHands) | AI-ассистент для разработки<br /> Подробнее о запуске и настройке OpenHands для работы с gpt2giga — в [README](/integrations/openhands)                                                                                                                        |
+| Приложение                                             | Описание                                                                                                                                   |
+| ------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------ |
+| [Aider](https://aider.chat/)                           | AI-ассистент для написания приложений.<br /> Подробнее о запуске и настройке Aider для работы с gpt2giga — в [README](/integrations/aider) |
+| [n8n](https://n8n.io/)                                 | Платформа для создания nocode-агентов                                                                                                      |
+| [Cline](https://github.com/cline/cline)                | AI-ассистент разработчика                                                                                                                  |
+| [OpenHands](https://github.com/All-Hands-AI/OpenHands) | AI-ассистент для разработки<br /> Подробнее о запуске и настройке OpenHands для работы с gpt2giga — в [README](/integrations/openhands)    |
 
 ## Лицензия
 

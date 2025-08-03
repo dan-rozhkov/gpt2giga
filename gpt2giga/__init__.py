@@ -599,6 +599,7 @@ def run_proxy_server(host: str, port: int,
     logging.basicConfig(level=logging_level)
 
     httpd = ThreadingHTTPServer(server_address, ProxyHandler)
+    logging.info(f"Serving HTTP proxy on http://{host}:{port}")
     print(f"Serving HTTP proxy on http://{host}:{port}")
     httpd.serve_forever()
 

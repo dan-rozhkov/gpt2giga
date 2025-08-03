@@ -4,8 +4,17 @@ WORKDIR /app
 
 RUN pip install poetry
 
+# Copy dependency files first
+COPY pyproject.toml poetry.lock ./
+
+# Install dependencies
+RUN poetry install --only main --no-interaction --no-ansi --no-root
+
+# Copy the rest of the application
 COPY . .
 
-RUN poetry install
+# Install the current project
+RUN poetry install --only main --no-interaction --no-ansi
 
-CMD ["poetry", "run", "gpt2giga"]
+ENTRYPOINT ["poetry", "run", "python", "-m", "gpt2giga"]
+CMD ["--host", "0.0.0.0", "--port", "8090"]

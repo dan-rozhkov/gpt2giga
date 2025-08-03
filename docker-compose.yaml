@@ -1,4 +1,4 @@
-version: '3.8'
+version: "3.8"
 
 services:
   gpt2giga:
@@ -11,4 +11,5 @@ services:
     restart: unless-stopped
     environment:
       PROXY_HOST: 0.0.0.0
-      GIGACHAT_CREDENTIALS: <your_api_key>
+      GIGACHAT_CREDENTIALS: MDlkZGVkNjYtYmI4OC00YjY4LWE3OTctODk1YmJkYmYyYzA5OjAwNTYyYTg2LTFhOGQtNDIzNi05ZTY1LTZiYWUwZmM3YWE1Yg==
+      GIGACHAT_MODEL: GigaChat-2-Max
