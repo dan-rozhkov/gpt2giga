@@ -62,7 +62,8 @@ def process_gigachat_response(giga_resp: ChatCompletion, gpt_model: str, is_tool
                     choice["message"]["tool_calls"] = [{
                         "id": f"call_{uuid.uuid4()}",
                         "type": "function",
-                        "function": choice["message"].pop("function_call")
+                        "function": choice["message"].pop("function_call"),
+                        "index": 0
                     }]
                     if choice["message"].get("finish_reason", None) == "function_call":
                         choice["message"]["finish_reason"] = "tool_calls"
@@ -118,10 +119,16 @@ def process_gigachat_stream(giga_resp: ChatCompletionChunk, gpt_model: str, is_t
                 choice["delta"]["tool_calls"] = [{
                     "id": f"call_{uuid.uuid4()}",
                     "type": "function",
-                    "function": choice["delta"].pop("function_call")
+                    "function": choice["delta"].pop("function_call"),
+                    "index": 0
                 }]
-        if choice.get("finish_reason") == "function_call" and is_tool_call:
+        elif choice.get("finish_reason") == "function_call" and is_tool_call:
+            # Handle the case where finish_reason is function_call but no function_call in delta
+            # This happens in the final chunk of a function call
             choice["finish_reason"] = "tool_calls"
+            # Ensure tool_calls exists even if empty
+            if "tool_calls" not in choice["delta"]:
+                choice["delta"]["tool_calls"] = []
     usage = None
     if giga_dict.get("usage", None) is not None:
         usage = {
@@ -448,7 +455,20 @@ class ProxyHandler(http.server.SimpleHTTPRequestHandler):
                 self.wfile.write(response_body)
         except Exception as e:
             logging.error(f"Error processing the request: {e}", exc_info=True)
-            self.send_error(500, f"Error processing the request: {e}")
+            error_response = {
+                "error": {
+                    "message": f"Error processing the request: {e}",
+                    "type": "server_error",
+                    "code": 500
+                }
+            }
+            response_body = json.dumps(error_response, ensure_ascii=False, indent=2).encode("utf-8")
+            self.send_response(500)
+            self.send_header('Content-Type', 'application/json')
+            self.send_header('Content-Length', str(len(response_body)))
+            self._send_CORS_headers()
+            self.end_headers()
+            self.wfile.write(response_body)
 
     def handle_proxy_embeddings(self):
         """
@@ -527,7 +547,20 @@ class ProxyHandler(http.server.SimpleHTTPRequestHandler):
             self.wfile.write(response_body)
         except Exception as e:
             logging.error(f"Error processing the request: {e}", exc_info=True)
-            self.send_error(500, f"Error processing the request: {e}")
+            error_response = {
+                "error": {
+                    "message": f"Error processing the request: {e}",
+                    "type": "server_error",
+                    "code": 500
+                }
+            }
+            response_body = json.dumps(error_response, ensure_ascii=False, indent=2).encode("utf-8")
+            self.send_response(500)
+            self.send_header('Content-Type', 'application/json')
+            self.send_header('Content-Length', str(len(response_body)))
+            self._send_CORS_headers()
+            self.end_headers()
+            self.wfile.write(response_body)
 
     def handle_models_request(self):
         """
