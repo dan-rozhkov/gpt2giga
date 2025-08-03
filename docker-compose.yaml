@@ -1,5 +1,3 @@
-version: "3.8"
-
 services:
   gpt2giga:
     build:
@@ -7,9 +5,12 @@ services:
       dockerfile: Dockerfile
     container_name: gpt2giga
     ports:
-      - "8090:8090"
+      - "${PROXY_PORT:-8090}:8090"
     restart: unless-stopped
+    env_file:
+      - .env
     environment:
-      PROXY_HOST: 0.0.0.0
-      GIGACHAT_CREDENTIALS: MDlkZGVkNjYtYmI4OC00YjY4LWE3OTctODk1YmJkYmYyYzA5OjAwNTYyYTg2LTFhOGQtNDIzNi05ZTY1LTZiYWUwZmM3YWE1Yg==
-      GIGACHAT_MODEL: GigaChat-2-Max
+      PROXY_HOST: ${PROXY_HOST:-0.0.0.0}
+      GIGACHAT_CREDENTIALS: ${GIGACHAT_CREDENTIALS}
+      GIGACHAT_MODEL: ${GIGACHAT_MODEL:-GigaChat-2-Max}
+      GPT2GIGA_PASS_MODEL: ${GPT2GIGA_PASS_MODEL:-true}

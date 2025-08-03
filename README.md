@@ -42,11 +42,17 @@ sequenceDiagram
 
 Для запуска с помощью Docker:
 
-1. В файле `docker-compose.yml` укажите ключ авторизации GigaChat API:
+1. Переименуйте файл `.env.example` в `.env` и укажите в нем ключ авторизации GigaChat API:
 
-   ```yaml
-   environment:
-     - GIGACHAT_CREDENTIALS: <your_api_key>
+   ```sh
+   cp .env.example .env
+   ```
+
+   В файле `.env` укажите ваши учетные данные:
+
+   ```env
+   GIGACHAT_CREDENTIALS=your-api-key
+   GIGACHAT_MODEL=GigaChat-2-Max
    ```
 
 2. Запустите контейнер с помощью Docker Compose:
@@ -124,6 +130,8 @@ sequenceDiagram
 
 - `PROXY_HOST="localhost"` — хост, на котором запускается прокси-сервер. По умолчанию `localhost`;
 - `PROXY_PORT="8090"` — порт, на котором запускается прокси-сервер. По умолчанию `8090`;
+- `GIGACHAT_CREDENTIALS` — ключ авторизации GigaChat API (в base64 формате);
+- `GIGACHAT_MODEL="GigaChat-2-Max"` — модель GigaChat API, которая будет обрабатывать запросы по умолчанию;
 - `GPT2GIGA_VERBOSE="False"` — включает/отключает вывод подробной информации;
 - `GPT2GIGA_PASS_MODEL="False"` — передавать ли модель, указанную в запросе, непосредственно в GigaChat;
 - `GPT2GIGA_PASS_TOKEN="False"` — передавать токен, полученный в заголовке `Authorization`, в GigaChat API;
